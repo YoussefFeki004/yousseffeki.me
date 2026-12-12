@@ -577,3 +577,13 @@ h2.in .ch{transform:none}
 .hs-dust circle{animation-name:hsDust2}
 @keyframes hsDust2{0%,57%{opacity:0;transform:none}61%{opacity:.8}84%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @media(max-width:860px){.hero-sig{width:150%;left:-45%}}
+
+/* ---------- performance (keeps the grain and the hand-drawn filters) ---------- */
+.anim-off,.anim-off *{animation-play-state:paused!important}   /* site.js: block is off screen */
+.marquee .track{will-change:transform}
+.hs-dust circle:nth-child(2n){display:none}
+@media (hover:none),(max-width:860px){
+  body::before{mix-blend-mode:normal;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}   /* same grain look, no full-page blending */
+  .hs-dust{display:none}
+  .h1star,.marquee .run .stk{animation:none!important}
+}
