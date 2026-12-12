@@ -7,12 +7,13 @@
 <meta name="description" content="Youssef Feki: second-year ICT engineering student at SUP'COM (networks, telecommunications), graphic designer and video editor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gochi+Hand&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gochi+Hand&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/signature.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/teleport.css">
 </head>
 <body>
 <script>document.documentElement.className="js"</script>
@@ -31,6 +32,8 @@
   <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
   <filter id="bleed"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="6"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
   <filter id="crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75" result="h"/><feComposite in="SourceGraphic" in2="h" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8" result="w"/><feDisplacementMap in="g" in2="w" scale="3"/></filter>
+  <filter id="torn"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+  <filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feGaussianBlur in="d" stdDeviation=".7"/></filter>
   <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .09" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
 </svg>
 
@@ -101,12 +104,27 @@
 <div class="marquee m-ink" aria-hidden="true"><div class="track"><div class="run"><span>ICT engineer</span><img class="stk " src="assets/stickers/star.svg" alt=""><span>graphic designer</span><img class="stk " src="assets/stickers/flower.svg" alt=""><span>video editor</span><img class="stk " src="assets/stickers/bolt.svg" alt=""><span>telecom</span><img class="stk " src="assets/stickers/fish.svg" alt=""><span>networks</span><img class="stk " src="assets/stickers/burst.svg" alt=""></div></div></div>
 <!-- ============ TWO DOORS ============ -->
 <section class="doors" aria-label="Two sides">
-  <div class="wrap doorgrid">
+  <div class="wrap doorgrid has-tp">
     <a class="door pencil" href="#engineering">
       <span class="kicker">01 · pencil</span>
       <span class="dt">Engineering</span>
       <span class="dd">Networks, telecom, web and mobile apps.</span>
     </a>
+  <div class="tp compact" data-dest="eng">
+    <div class="tp-plate">
+      <span class="rivet r1"></span><span class="rivet r2"></span><span class="rivet r3"></span><span class="rivet r4"></span>
+      <div class="tp-lever">
+        <button class="tp-lab" type="button" data-set="eng">ENG</button>
+        <button class="tp-arm" type="button" role="switch" aria-checked="false" aria-label="Destination lever. Off: engineering galaxy. On: creative wall."><span class="slot"></span><span class="stick"><span class="knob"></span></span></button>
+        <button class="tp-lab" type="button" data-set="cre">ART</button>
+      </div>
+      <p class="tp-read" aria-live="polite">→ <b>paper galaxy</b></p>
+      <button class="tp-go" type="button" aria-label="Teleport"><span class="base"></span><span class="dome"></span></button>
+      <span class="tp-name">TELEPORT</span>
+      <span class="hazard"></span>
+    </div>
+    <span class="tp-note">or skip the scroll:<br>teleport to all of it</span>
+  </div>
     <a class="door paint" href="#creative">
       <span class="kicker">02 · paint</span>
       <span class="dt">Creative</span>
@@ -219,7 +237,7 @@
         <a class="more" href="https://github.com/YoussefFeki004/RuSure" target="_blank" rel="noopener">See the code →</a>
       </article>
     </div>
-    <p class="wip eng-wip"><span class="tape">Still being built</span>More projects are on their way. I'm gathering the rest of my school and personal work, especially the networking side.</p>
+    <p class="wip eng-wip"><span class="tape">Still being built</span>More projects are on their way. I'm gathering the rest of my school and personal work, especially the networking side.<br><button class="tp-mini" type="button" data-to="eng"><span class="mini-go"></span>Teleport to the paper galaxy</button></p>
   </div>
 </section>
 
@@ -246,7 +264,7 @@
     </ul>
     <div class="cre-foot">
       <a class="btn" href="https://www.behance.net/yousseffeki" target="_blank" rel="noopener">All 11 projects on Behance →</a>
-      <p class="wip"><span class="tape">Still being built</span>More projects are on their way. Some of my older work is still hiding on hard drives I haven't dug through yet.</p>
+      <p class="wip"><span class="tape">Still being built</span>More projects are on their way. Some of my older work is still hiding on hard drives I haven't dug through yet.<br><button class="tp-mini" type="button" data-to="cre"><span class="mini-go"></span>Teleport to the back wall</button></p>
     </div>
   </div>
 </section>
@@ -360,7 +378,7 @@
       <p class="big">I'm Youssef, a second-year ICT engineering student at SUP'COM in Tunis. I like understanding how things work, then making them look good.</p>
       <p>On the engineering side I focus on networks and telecommunications: how data actually moves, from radio links and fibre to routing. On the creative side I design identities and posters, edit video and art-direct small projects. Each side makes me better at the other: design taught me to explain technical ideas clearly, and engineering taught me to finish things properly.</p>
       <p class="aka">On my designs I sign as <b>Blinta</b>, a nickname that stuck. <span class="tag-blinta inline" aria-hidden="true"></span></p>
-      <p class="langs"><b>Languages:</b> Arabic (native), French (fluent), English.</p>
+      <p class="langs"><b>Languages:</b> Arabic (native), French (fluent), English (fluent).</p>
     </div>
     <div class="skills">
       <div class="sk pencil-sk"><h3>Networks & telecom</h3><p>TCP/IP, routing and switching · cellular networks from 2G to 5G, propagation, optical fibre, digital communications · Wireshark, Nmap</p></div>
@@ -378,7 +396,7 @@
     <h2 id="ct-h">Say hi</h2>
     <article class="letter">
       <div class="stamp" aria-hidden="true"><img src="assets/stickers/fish.svg" alt=""><span>TUNIS</span></div>
-      <div class="postmark" aria-hidden="true">SUP'COM · 2026</div>
+      <div class="postmark" aria-hidden="true">SUP'COM</div>
       <p class="dear">Dear you,</p>
       <p>Looking for an intern in networks or telecom, a teammate for a project, or someone to design your next poster? Write to me, I read everything.</p>
       <div class="mail">
@@ -418,7 +436,68 @@
     <button class="btn small sb-next" type="button" aria-label="Next page">next →</button>
   </div>
 </dialog>
+<!-- ============ warp effect ============ -->
+<div class="warp" aria-hidden="true">
+  <svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke-linecap="round" filter="url(#rough)">
+      <circle class="ring" r="20" stroke="#EEE34C" stroke-width="7" style="--d:0"/>
+      <circle class="ring" r="20" stroke="#C62C3E" stroke-width="6" style="--d:1"/>
+      <circle class="ring" r="20" stroke="#44B1D8" stroke-width="6" style="--d:2"/>
+      <circle class="ring" r="20" stroke="#F2EED8" stroke-width="8" style="--d:3"/>
+      <circle class="ring" r="20" stroke="#0A66AF" stroke-width="6" style="--d:4"/>
+    </g>
+  </svg>
+  <div class="flash"></div>
+</div>
+
+<!-- ============ WORLD 1: paper galaxy ============ -->
+<section class="world gx" id="w-eng" hidden aria-labelledby="gx-h">
+  <svg class="gx-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g filter="url(#torn)">
+      <path class="neb" fill="#1B2A78" d="M-40 260 C140 120 360 210 520 150 C700 80 820 230 760 330 C700 430 480 380 320 440 C160 500 -20 460 -40 380 Z"/>
+      <path class="neb" fill="#2C2470" d="M980 80 C1160 20 1400 90 1560 40 L1660 40 L1660 330 C1500 380 1360 300 1220 340 C1080 380 940 300 960 200 Z"/>
+      <path class="neb" fill="#3B2B86" d="M1040 700 C1180 610 1380 680 1520 640 L1660 620 L1660 1060 L900 1060 C900 900 940 760 1040 700 Z"/>
+      <path class="neb" fill="#163C8C" d="M-40 760 C120 690 300 760 420 820 C520 870 520 960 460 1060 L-40 1060 Z"/>
+    </g>
+    <g class="stars"></g>
+  </svg>
+  <img class="crane" src="assets/stickers/crane.svg" alt="" aria-hidden="true">
+  <div class="gx-sys">
+    <svg class="orbits" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+    <div class="planet" aria-hidden="true"><svg viewBox="-110 -110 220 220"></svg></div>
+  </div>
+  <header class="w-head">
+    <p class="w-k">teleported to</p>
+    <h2 id="gx-h">The paper galaxy</h2>
+    <p class="w-hint">Every satellite is a project. Catch one.</p>
+  </header>
+  <aside class="w-card" hidden aria-live="polite"></aside>
+</section>
+
+<!-- ============ WORLD 2: graffiti wall ============ -->
+<section class="world cr" id="w-cre" hidden aria-labelledby="cr-h">
+  <div class="bwall-scroll">
+    <div class="bwall">
+      <div class="graf" aria-hidden="true"></div>
+      <header class="w-head">
+        <p class="w-k">teleported to</p>
+        <h2 id="cr-h">The back wall</h2>
+        <p class="w-hint">Posters, identities and films, pasted where they belong.</p>
+      </header>
+      <ul class="wps"></ul>
+      <div class="sidewalk" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- controls shown inside the worlds -->
+<div class="w-ctrl" hidden>
+  <button class="w-home" type="button">← back to the site</button>
+  <button class="w-swap" type="button"><span class="mini-go"></span><span class="lbl">jump to the wall</span></button>
+</div>
+
 <script src="js/site.js"></script>
+<script src="js/teleport.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f80d20f14ddf4709b68903e7275875c5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
