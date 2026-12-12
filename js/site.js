@@ -355,3 +355,19 @@ for (const b of document.querySelectorAll(".copy")) {
   }, { rootMargin: "120px 0px" });
   blocks.forEach(b => io.observe(b));
 }
+
+/* ---------- a few twinkling sparkles per section (cheap: small elements, paused off screen) ---------- */
+{
+  const zones = document.querySelectorAll(".hero, .doors, .sec, .foot");
+  zones.forEach(z => {
+    const n = z.classList.contains("hero") ? 6 : 5;
+    for (let i = 0; i < n; i++) {
+      const t = document.createElement("i");
+      t.className = "twk"; t.setAttribute("aria-hidden", "true");
+      // on the landing page keep them on the side borders
+      const x = z.classList.contains("hero") ? (i % 2 ? 93 + Math.random() * 5 : 1 + Math.random() * 5) : Math.random() * 96 + 2;
+      t.style.cssText = `left:${x.toFixed(1)}%;top:${(Math.random() * 90 + 5).toFixed(1)}%;--s:${(7 + Math.random() * 7).toFixed(1)}px;--t:${(2.6 + Math.random() * 2.4).toFixed(2)}s;--d:-${(Math.random() * 4).toFixed(2)}s`;
+      z.appendChild(t);
+    }
+  });
+}

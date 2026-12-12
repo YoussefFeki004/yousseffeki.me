@@ -76,8 +76,8 @@ h1{font:clamp(54px,8.4vw,112px)/.86 var(--display);text-transform:uppercase;marg
   80%{filter:contrast(1.3) brightness(1.2)}83%{filter:none}}
 .overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .scrib path,.scrib circle,.scrib text{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
-.scrib text{stroke:none;fill:var(--lemon);font:34px var(--hand);transition:opacity .3s .9s}
-.wall[data-mode=art] .scrib path,.wall[data-mode=art] .scrib circle{animation:draw .55s cubic-bezier(.5,0,.3,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+.scrib text{stroke:none;fill:var(--lemon);font:34px var(--hand);transition:opacity .25s .3s}
+.wall[data-mode=art] .scrib path,.wall[data-mode=art] .scrib circle{animation:draw .4s cubic-bezier(.4,0,.3,1) both;animation-delay:calc(var(--d,0) * 35ms)}
 .wall[data-mode=art] .scrib text{opacity:1}
 @keyframes draw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
 .elec{opacity:0;transition:opacity .15s}
@@ -586,6 +586,7 @@ h2.in .ch{transform:none}
   body::before{mix-blend-mode:normal;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}   /* same grain look, no full-page blending */
   .hs-dust{display:none}
   .h1star,.marquee .run .stk{animation:none!important}
+  .wall .scrib{filter:none}                        /* no stall when the art scribbles start */
 }
 
 /* small profile tags under the hero buttons */
@@ -597,3 +598,34 @@ h2.in .ch{transform:none}
 .socials li:nth-child(1) .soc{transform:rotate(-2deg)}.socials li:nth-child(2) .soc{transform:rotate(1.5deg)}.socials li:nth-child(3) .soc{transform:rotate(-1deg)}
 .socials .soc:hover{transform:translate(-2px,-2px) rotate(0);box-shadow:5px 5px 0 var(--ink)}
 .socials .soc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+/* chalk bubbles drifting up behind the Creative section */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;container-type:size}
+.cre-sec>.wrap{position:relative;z-index:1}
+.bb{position:absolute;left:var(--x);bottom:calc(var(--s) * -1.2);width:var(--s);will-change:transform;
+  animation:bbRise var(--t) linear var(--d) infinite}
+.bb svg{display:block;width:100%;overflow:visible;opacity:.75;animation:bbSway var(--w) ease-in-out infinite alternate}
+@keyframes bbRise{0%{transform:translateY(0) scale(1);opacity:0}8%{opacity:1}86%{transform:translateY(calc(-100cqh - 40px)) scale(1);opacity:1}
+  92%{transform:translateY(calc(-100cqh - 60px)) scale(1.35);opacity:0}100%{transform:translateY(calc(-100cqh - 60px)) scale(1.35);opacity:0}}
+@keyframes bbSway{from{transform:translateX(-14px) rotate(-8deg)}to{transform:translateX(14px) rotate(8deg)}}
+@media (hover:none),(max-width:860px){.bb:nth-child(n+7){display:none}}
+@media (prefers-reduced-motion:reduce){.bb,.bb svg{animation:none}.bb{bottom:auto;top:calc(10% + var(--s))}}
+
+/* little star dots behind every section (above its colour, under its content) */
+.hero,.doors,.sec,.foot{isolation:isolate}
+.hero::before,.doors::before,.sec::before,.foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%230E0F14'%3E%3Cpath d='M56.8 212.9L58.4 216.9L62.4 218.4L58.4 220.0L56.8 224.0L55.2 220.0L51.2 218.4L55.2 216.9Z'/%3E%3Ccircle cx='153.6' cy='72.5' r='2.1'/%3E%3Ccircle cx='254.8' cy='163.8' r='1.3'/%3E%3Ccircle cx='248.8' cy='10.3' r='2.1'/%3E%3Ccircle cx='27.3' cy='250.5' r='1.3'/%3E%3Cpath d='M289.8 214.6L291.2 218.3L294.9 219.7L291.2 221.2L289.8 224.8L288.4 221.2L284.7 219.7L288.4 218.3Z'/%3E%3Ccircle cx='312.6' cy='243.4' r='2.1'/%3E%3Ccircle cx='195.7' cy='16.5' r='1.6'/%3E%3Ccircle cx='172.4' cy='219.7' r='1.6'/%3E%3Ccircle cx='13.2' cy='234.2' r='1.0'/%3E%3Cpath d='M44.5 286.7L45.9 290.4L49.6 291.8L45.9 293.2L44.5 296.9L43.0 293.2L39.3 291.8L43.0 290.4Z'/%3E%3Ccircle cx='176.0' cy='111.6' r='2.1'/%3E%3Ccircle cx='52.5' cy='210.9' r='2.1'/%3E%3Ccircle cx='272.7' cy='78.3' r='1.3'/%3E%3Ccircle cx='70.2' cy='304.4' r='1.0'/%3E%3Cpath d='M43.7 146.6L45.4 151.0L49.8 152.7L45.4 154.4L43.7 158.8L42.0 154.4L37.7 152.7L42.0 151.0Z'/%3E%3C/svg%3E") 0 0/320px 320px;opacity:.28}
+.cre-sec::before,.contact::before,.foot::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='%23F2EED8'%3E%3Cpath d='M67.9 284.1L69.7 288.6L74.2 290.3L69.7 292.1L67.9 296.6L66.2 292.1L61.7 290.3L66.2 288.6Z'/%3E%3Ccircle cx='132.2' cy='118.5' r='2.1'/%3E%3Ccircle cx='160.4' cy='103.9' r='2.1'/%3E%3Ccircle cx='125.1' cy='14.3' r='1.0'/%3E%3Ccircle cx='55.0' cy='226.5' r='2.1'/%3E%3Cpath d='M6.9 22.1L8.4 26.1L12.4 27.6L8.4 29.1L6.9 33.1L5.3 29.1L1.4 27.6L5.3 26.1Z'/%3E%3Ccircle cx='166.8' cy='182.0' r='1.6'/%3E%3Ccircle cx='177.4' cy='197.8' r='1.3'/%3E%3Ccircle cx='212.3' cy='199.0' r='1.6'/%3E%3Ccircle cx='112.8' cy='189.9' r='1.6'/%3E%3Cpath d='M81.7 51.6L83.5 56.2L88.0 58.0L83.5 59.7L81.7 64.3L79.9 59.7L75.4 58.0L79.9 56.2Z'/%3E%3Ccircle cx='59.6' cy='138.0' r='1.3'/%3E%3Ccircle cx='216.5' cy='214.2' r='1.3'/%3E%3Ccircle cx='131.4' cy='310.6' r='1.0'/%3E%3Ccircle cx='278.0' cy='157.2' r='2.1'/%3E%3Cpath d='M211.4 289.8L212.7 293.1L216.0 294.4L212.7 295.7L211.4 299.0L210.1 295.7L206.8 294.4L210.1 293.1Z'/%3E%3C/svg%3E");opacity:.45}
+.doors::before{background-position:160px 90px}
+.doors,.foot{position:relative}
+/* landing page: keep the star dots only along the side borders */
+.hero::before{-webkit-mask:linear-gradient(90deg,#000 0,#000 6%,transparent 13%,transparent 87%,#000 94%,#000 100%);
+  mask:linear-gradient(90deg,#000 0,#000 6%,transparent 13%,transparent 87%,#000 94%,#000 100%)}
+/* a few twinkling sparkles on top of the static dots (site.js adds them) */
+.twk{position:absolute;z-index:-1;width:var(--s);height:var(--s);pointer-events:none;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twk var(--t) ease-in-out var(--d) infinite}
+.cre-sec .twk,.contact .twk,.foot .twk{animation-name:twkl}
+/* colour-only twinkle: no layers, just a few tiny repaints */
+@keyframes twk{0%,100%{background-color:rgba(14,15,20,.08)}50%{background-color:rgba(14,15,20,.7)}}
+@keyframes twkl{0%,100%{background-color:rgba(242,238,216,.1)}50%{background-color:rgba(242,238,216,.95)}}
+@media (prefers-reduced-motion:reduce){.twk{animation:none}}
