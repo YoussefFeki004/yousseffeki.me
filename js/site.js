@@ -346,3 +346,12 @@ for (const b of document.querySelectorAll(".copy")) {
     });
   }
 }
+
+/* ---------- pause decorative animations while their block is off screen ---------- */
+{
+  const blocks = document.querySelectorAll(".hero, .marquee, .sec, .doors, .binary");
+  const io = new IntersectionObserver(es => {
+    for (const e of es) e.target.classList.toggle("anim-off", !e.isIntersecting);
+  }, { rootMargin: "120px 0px" });
+  blocks.forEach(b => io.observe(b));
+}
