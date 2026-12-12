@@ -577,18 +577,3 @@ h2.in .ch{transform:none}
 .hs-dust circle{animation-name:hsDust2}
 @keyframes hsDust2{0%,57%{opacity:0;transform:none}61%{opacity:.8}84%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @media(max-width:860px){.hero-sig{width:150%;left:-45%}}
-
-/* ---------- performance: phones / touch screens ---------- */
-/* paused while off screen (site.js toggles .anim-off) */
-.anim-off,.anim-off *{animation-play-state:paused!important}
-@media (hover:none),(max-width:860px){
-  body::before{display:none}                       /* full-page fixed blend layer: very costly on iOS */
-  h1,h2{filter:none}                               /* SVG filter on text that contains moving parts */
-  .hero-sig g{filter:none}                         /* animated strokes under an SVG filter */
-  .float{filter:none}
-  .hs-dust{display:none}                           /* ~200 animated SVG dots */
-  .h1star,.marquee .run .stk{animation:none!important}
-  .wall .scrib,.wall .elec{filter:none}
-}
-.marquee .track{will-change:transform}
-.hs-dust circle:nth-child(2n){display:none}
