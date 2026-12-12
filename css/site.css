@@ -587,3 +587,13 @@ h2.in .ch{transform:none}
   .hs-dust{display:none}
   .h1star,.marquee .run .stk{animation:none!important}
 }
+
+/* small profile tags under the hero buttons */
+.socials{display:flex;flex-wrap:wrap;gap:10px 12px;margin:18px 0 0;padding:0;list-style:none}
+.soc{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px 4px 5px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);
+  color:var(--ink);text-decoration:none;font:800 14px var(--body);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.soc b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:7px;color:var(--paper);font:700 12px/1 var(--mono)}
+.soc.in b{background:var(--cobalt)}.soc.gh b{background:var(--ink)}.soc.be b{background:var(--poppy);font-family:var(--display);font-weight:400}
+.socials li:nth-child(1) .soc{transform:rotate(-2deg)}.socials li:nth-child(2) .soc{transform:rotate(1.5deg)}.socials li:nth-child(3) .soc{transform:rotate(-1deg)}
+.socials .soc:hover{transform:translate(-2px,-2px) rotate(0);box-shadow:5px 5px 0 var(--ink)}
+.socials .soc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
