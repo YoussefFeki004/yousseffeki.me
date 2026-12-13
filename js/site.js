@@ -371,3 +371,57 @@ for (const b of document.querySelectorAll(".copy")) {
     }
   });
 }
+
+/* ---------- school notes: small card with photo when clicking IPEIS / SUP'COM ---------- */
+{
+  const SCHOOLS = {
+    supcom: {
+      name: "SUP'COM",
+      full: "Higher School of Communications of Tunis",
+      img: "assets/img/schools/supcom.jpg",
+      credit: "photo: Vivaystn, CC BY-SA 3.0",
+      text: "Tunisia's leading public engineering school for information and communication technologies, part of the University of Carthage. Students join after prépa, through the national entrance exam, for a three-year engineering degree.",
+      tags: ["Telecommunications", "Networks", "Signal processing", "Computer science", "Cybersecurity"],
+      url: "https://www.supcom.tn"
+    },
+    ipeis: {
+      name: "IPEIS",
+      full: "Preparatory Institute for Engineering Studies of Sfax",
+      img: "assets/img/schools/ipeis.svg",
+      credit: "",
+      text: "Two years of intensive preparatory classes, the Tunisian version of the French “classes prépas”, at the University of Sfax. In the MP track (maths and physics), everything leads to one national exam that ranks students for every engineering school in the country.",
+      tags: ["Mathematics", "Physics", "Engineering sciences", "Computer science"],
+      url: "https://ipeis.rnu.tn"
+    }
+  };
+  const pop = document.createElement("div");
+  pop.className = "school-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "false");
+  document.body.appendChild(pop);
+  let current = null;
+  const close = () => { pop.classList.remove("open"); if (current) { current.setAttribute("aria-expanded", "false"); current = null; } };
+  const open = btn => {
+    const d = SCHOOLS[btn.dataset.school]; if (!d) return;
+    pop.innerHTML = `<button class="x" type="button" aria-label="Close">×</button>
+      <div class="ph"><img src="${d.img}" alt="${d.name} campus" loading="lazy">${d.credit ? `<span class="credit">${d.credit}</span>` : ""}</div>
+      <div class="bd"><h4>${d.name}</h4><div class="full">${d.full}</div><p>${d.text}</p>
+      <ul>${d.tags.map(t => `<li>${t}</li>`).join("")}</ul><a href="${d.url}" target="_blank" rel="noopener">Official website ↗</a></div>`;
+    pop.setAttribute("aria-label", d.full);
+    pop.querySelector(".x").addEventListener("click", () => { const b = current; close(); b && b.focus(); });
+    const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+    let left = r.left + scrollX + r.width / 2 - w / 2;
+    left = Math.max(12 + scrollX, Math.min(left, scrollX + innerWidth - w - 12));
+    pop.style.left = left + "px"; pop.style.top = (r.bottom + scrollY + 14) + "px";
+    if (current) current.setAttribute("aria-expanded", "false");
+    current = btn; btn.setAttribute("aria-expanded", "true");
+    pop.classList.add("open");
+    // keep the whole card on screen
+    requestAnimationFrame(() => { const pr = pop.getBoundingClientRect(); if (innerWidth > 600 && pr.bottom > innerHeight) scrollBy({ top: pr.bottom - innerHeight + 16, behavior: "smooth" }); });
+  };
+  document.querySelectorAll(".school").forEach(b => {
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", e => { e.stopPropagation(); current === b ? close() : open(b); });
+  });
+  document.addEventListener("click", e => { if (current && !pop.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && current) { const b = current; close(); b.focus(); } });
+  addEventListener("resize", close);
+}

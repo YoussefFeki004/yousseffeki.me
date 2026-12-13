@@ -629,3 +629,40 @@ h2.in .ch{transform:none}
 @keyframes twk{0%,100%{background-color:rgba(14,15,20,.08)}50%{background-color:rgba(14,15,20,.7)}}
 @keyframes twkl{0%,100%{background-color:rgba(242,238,216,.1)}50%{background-color:rgba(242,238,216,.95)}}
 @media (prefers-reduced-motion:reduce){.twk{animation:none}}
+
+/* ---------- clickable school notes (IPEIS / SUP'COM) ---------- */
+.school{all:unset;position:relative;display:inline;cursor:pointer;font-weight:800;color:inherit;
+  text-decoration:underline dashed 2px;text-underline-offset:4px;text-decoration-color:var(--poppy);isolation:isolate}
+.school::before{content:"";position:absolute;inset:-1px -4px;z-index:-1;border-radius:6px;background:var(--hl,var(--lemon));opacity:0;
+  animation:schoolBlink 3.2s ease-in-out infinite}
+.school::after{content:"?";display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-left:3px;vertical-align:.35em;
+  border:2px solid currentColor;border-radius:50%;font:700 .55em/1 var(--mono)}
+.hero .school,.card-j.hl .school{--hl:#fff}
+.school:hover::before,.school:focus-visible::before,.school[aria-expanded=true]::before{animation:none;opacity:.75}
+.school:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+@keyframes schoolBlink{0%,55%,100%{opacity:0}65%{opacity:.8}75%{opacity:.15}85%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.school::before{animation:none;opacity:.45}}
+
+.school-pop{position:absolute;z-index:60;width:min(340px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:3px solid var(--ink);
+  box-shadow:8px 8px 0 var(--poppy);transform:rotate(-1deg);font:400 15px/1.45 var(--body);opacity:0;visibility:hidden;
+  transition:opacity .18s,transform .18s,visibility 0s .18s}
+.school-pop.open{opacity:1;visibility:visible;transform:rotate(-1deg) translateY(0);transition:opacity .18s,transform .18s}
+.school-pop .ph{position:relative;margin:-3px -3px 0;border-bottom:3px solid var(--ink);aspect-ratio:16/9;overflow:hidden;background:#ddd}
+.school-pop .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.school-pop .ph::before{content:"";position:absolute;top:-8px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(238,227,76,.85);transform:rotate(-3deg);z-index:1}
+.school-pop .credit{position:absolute;right:6px;bottom:4px;font:500 9.5px/1 var(--mono);color:#fff;text-shadow:0 1px 2px #000;opacity:.85}
+.school-pop .bd{padding:14px 18px 16px}
+.school-pop h4{margin:0;font:22px/1.05 var(--display);text-transform:uppercase}
+.school-pop .full{margin:4px 0 8px;font:19px/1.1 var(--hand);color:var(--cobalt)}
+.school-pop p{margin:0 0 8px}
+.school-pop ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;padding:0}
+.school-pop li{padding:3px 9px;border:2px solid var(--ink);border-radius:999px;font:700 12px/1.2 var(--mono);background:#fff}
+.school-pop a{font-weight:800;color:var(--cobalt)}
+.school-pop .x{all:unset;position:absolute;top:-14px;right:-14px;z-index:2;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;
+  background:var(--ink);color:var(--paper);border-radius:50%;font:700 18px/1 var(--mono)}
+@media (max-width:600px){
+  .school-pop{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:14px;width:auto;transform:translateY(20px)}
+  .school-pop.open{transform:none}
+  .school-pop .ph{aspect-ratio:2/1}
+}
+html{overflow-x:clip} /* rotated marquees stuck out 21px on phones */
